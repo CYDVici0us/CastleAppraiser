@@ -115,6 +115,11 @@ class DataStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> _flushAll() async {
+    await _castleBox.flush();
+    await _gameBox.flush();
+  }
+
   Future<void> addCastle(HiveCastle castle) async {
     await _castleBox.add(castle);
     notifyListeners();
@@ -141,6 +146,7 @@ class DataStore extends ChangeNotifier {
     }
     await _gameBox.delete(game.key);
     _storedGames.remove(game);
+    await _flushAll();
     notifyListeners();
   }
 
@@ -199,6 +205,7 @@ class DataStore extends ChangeNotifier {
     game.updated = DateTime.now();
     if (game.isInBox) {
       await game.save();
+      await _gameBox.flush();
     }
     notifyListeners();
   }
@@ -207,6 +214,7 @@ class DataStore extends ChangeNotifier {
     castle.title = title.trim().isEmpty ? 'Castle' : title.trim();
     castle.updated = DateTime.now();
     await castle.save();
+    await _castleBox.flush();
     notifyListeners();
   }
 
@@ -232,6 +240,7 @@ class DataStore extends ChangeNotifier {
 
     game.hiveGame.updated = DateTime.now();
     await game.hiveGame.save();
+    await _flushAll();
     notifyListeners();
     return game;
   }
@@ -241,6 +250,7 @@ class DataStore extends ChangeNotifier {
     game.updated = DateTime.now();
     if (game.isInBox) {
       await game.save();
+      await _gameBox.flush();
     }
     notifyListeners();
   }
@@ -298,6 +308,7 @@ class DataStore extends ChangeNotifier {
     game.hiveGame.playerNames = names;
     await _syncPlayersForCastleCount(game.hiveGame);
     await game.hiveGame.save();
+    await _flushAll();
     notifyListeners();
 
     return game;
@@ -310,6 +321,7 @@ class DataStore extends ChangeNotifier {
       game.hiveGame.updated = DateTime.now();
       await game.hiveGame.save();
     }
+    await _flushAll();
     notifyListeners();
   }
 
@@ -333,6 +345,7 @@ class DataStore extends ChangeNotifier {
     game.castles!.addAll(copy);
 
     await game.save();
+    await _gameBox.flush();
     notifyListeners();
   }
 
@@ -351,6 +364,7 @@ class DataStore extends ChangeNotifier {
     game.castles!.addAll(reordered);
     game.updated = DateTime.now();
     await game.save();
+    await _gameBox.flush();
     notifyListeners();
   }
 
