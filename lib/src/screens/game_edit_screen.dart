@@ -345,22 +345,20 @@ class _GameEditScreenState extends State<GameEditScreen> {
     }
 
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        const SizedBox(width: 8),
         FloatingActionButton.extended(
           heroTag: '2',
           label: const Text('Build castle'),
           icon: const Icon(Icons.build),
           onPressed: _onBuildCastle,
         ),
-        const Spacer(),
         FloatingActionButton.extended(
           heroTag: '1',
           label: Text(_isDebugGame ? 'Add debug castle' : 'Add Castle'),
           icon: const Icon(Icons.camera_alt),
           onPressed: _startCameraFlow,
         ),
-        const SizedBox(width: 8),
       ],
     );
   }
